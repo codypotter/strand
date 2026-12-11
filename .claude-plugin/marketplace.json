@@ -1,0 +1,13 @@
+{
+  "name": "strand",
+  "owner": {
+    "name": "Cody Potter"
+  },
+  "plugins": [
+    {
+      "name": "strand",
+      "source": "./plugins/strand",
+      "description": "Work on features that span several repos with Claude Code: one folder of git worktrees per feature, reviewed as one change."
+    }
+  ]
+}

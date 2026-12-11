@@ -1,0 +1,9 @@
+{
+  "name": "strand",
+  "version": "0.1.0",
+  "description": "Work on features that span several repos: one folder of git worktrees per feature, all on one branch, reviewed as one change. Requires the strand CLI.",
+  "author": {
+    "name": "Cody Potter"
+  },
+  "repository": "https://github.com/codypotter/strand"
+}
