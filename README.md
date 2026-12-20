@@ -13,11 +13,29 @@ branch:
 └── api/               ← worktree of ~/projects/api, branch invoice-export
 ```
 
-Run Claude Code (or anything else) in that folder. It sees exactly the repos
-the feature touches, and your main checkouts are never touched. Review is a
-cross-repo pull request: each repo diffed from where its branch left `main` to
-right now, covering commits, uncommitted edits and new files, and nothing from
-other work.
+Open the folder in your editor or give it to a coding agent. Each project stays in its own repository. You can inspect the entire feature before opening a pull request in each one.
+
+## A two-repository review
+
+Suppose the web app needs an export button and the API needs a new route. With both repositories under `~/projects`, run `strand new invoice-export web api` and edit the two worktrees shown above. Here’s an abbreviated session with two new files.
+
+```console
+$ strand status invoice-export
+  web  0 ahead of main · 1 file changed · 1 uncommitted
+      ? button.txt
+
+  api  0 ahead of main · 1 file changed · 1 uncommitted
+      ? routes.txt
+
+$ strand done invoice-export
+strand: strand invoice-export has work that would be lost:
+  web: 0 uncommitted, 1 untracked files
+  api: 0 uncommitted, 1 untracked files
+```
+
+Run `strand diff invoice-export` to review both changes. Commit and push in each worktree before running `strand done` again.
+
+[Design and review boundaries](DESIGN.md) · [MIT license](LICENSE)
 
 ## Install
 
@@ -76,8 +94,8 @@ repo, cover the rest:
   the main checkout into each new worktree. Usually gitignored local config:
 
   ```
-  .env
-  config/master.key
+  .env.example
+  config/local.example.yml
   ```
 
 - **`.strand-setup`**: an executable run inside each new worktree, for
